@@ -9,12 +9,13 @@ import {
   MeshBasicMaterial,
   MeshStandardMaterial,
   type Group,
+  type Mesh,
   type PointLight,
 } from 'three'
 import { setPressed, store } from '../lib/store'
 import { haptic, keySound } from '../lib/sound'
 import { trigger } from './actions'
-import { DIM, keycapGeometry } from './geometry'
+import { DIM, keycapGeometry, ringGeometry } from './geometry'
 import { iconGeometry } from './icons'
 import type { IconName, KeyDef, Slot } from './keys'
 
@@ -22,6 +23,19 @@ export const FONT = '/fonts/inter-latin-700-normal.woff'
 export const GLYPHS = 'JALIProjectsResumeAboutHirMein?GNRH'
 
 const noRaycast = () => null
+
+/** Accent orange, shared with the Hire key and the UI focus styles. */
+const FOCUS_COLOR = '#f2701b'
+/** Cap lift while hovered by the pointer, and while focused with Tab. */
+const LIFT_HOVER = 0.035
+const LIFT_FOCUS = 0.08
+const WHITE = new Color('#ffffff')
+/**
+ * The focus ring floats just above the neighbouring caps' tops. Down on the
+ * tray it would sit in the 0.1 gap, which the caps in front hide from the
+ * isometric camera; up here the caps have tapered and the gap is wide open.
+ */
+const RING_Y = DIM.capBase + DIM.capH + 0.02
 
 type Props = {
   def: KeyDef
@@ -55,15 +69,24 @@ export function Key({ def, slot, cols, rows, order, introAt, showCorners, reduce
     dropV: 0,
     press: 0,
     flash: 0,
+    hover: 0,
+    focus: 0,
   })
 
   const geo = keycapGeometry(slot.w - DIM.gap, slot.h - DIM.gap)
+  const ring = ringGeometry(slot.w - DIM.gap, slot.h - DIM.gap)
+  const isLetter = def.action.type === 'letter'
   const material = useMemo(() => {
     const m = new MeshStandardMaterial({
       color: def.color,
-      roughness: def.ink === '#7c6cf0' ? 0.55 : 0.42,
+      roughness: isLetter ? 0.55 : 0.42,
       metalness: 0,
     })
+    if (!isHeart) {
+      // Hover glow: a little of the cap's own colour, lifted toward white.
+      m.emissive = new Color(def.color).lerp(WHITE, 0.5)
+      m.emissiveIntensity = 0
+    }
     if (isHeart) {
       // Dark smoked cap lit from below, like an RGB key.
       m.emissive = new Color('#ff1d0e')
@@ -72,9 +95,21 @@ export function Key({ def, slot, cols, rows, order, introAt, showCorners, reduce
       m.metalness = 0.15
     }
     return m
-  }, [def.color, def.ink, isHeart])
+  }, [def.color, isLetter, isHeart])
 
   const glow = useMemo(() => (isHeart ? glowMaterial() : new MeshBasicMaterial()), [isHeart])
+  const ringMat = useMemo(
+    () =>
+      new MeshBasicMaterial({
+        color: FOCUS_COLOR,
+        toneMapped: false,
+        transparent: true,
+        opacity: 0,
+        depthWrite: false,
+      }),
+    [],
+  )
+  const ringMesh = useRef<Mesh>(null!)
 
   useFrame((state, dt) => {
     const a = anim.current
@@ -112,9 +147,21 @@ export function Key({ def, slot, cols, rows, order, introAt, showCorners, reduce
 
     const down = !!s.pressed[def.id]
     const hover = s.hovered === def.id
-    const goal = down ? -DIM.travel : hover ? 0.035 : 0
+    const focused = hover && s.focused
+    const goal = down ? -DIM.travel : focused ? LIFT_FOCUS : hover ? LIFT_HOVER : 0
     a.press += (goal - a.press) * (1 - Math.exp(-dt * (down ? 45 : 20)))
     cap.current.position.y = DIM.capBase + DIM.capH / 2 + a.press
+
+    // Focus ring and hover glow ease in and out without re-rendering.
+    const fade = 1 - Math.exp(-dt * 14)
+    a.focus += ((focused ? 1 : 0) - a.focus) * fade
+    if (a.focus < 0.002) a.focus = 0
+    ringMat.opacity = a.focus
+    ringMesh.current.visible = a.focus > 0
+    if (!isHeart) {
+      a.hover += ((hover ? 1 : 0) - a.hover) * fade
+      material.emissiveIntensity = a.hover * 0.08
+    }
 
     if (isHeart) {
       a.flash = down ? 1 : Math.max(0, a.flash - dt * 1.5)
@@ -125,14 +172,18 @@ export function Key({ def, slot, cols, rows, order, introAt, showCorners, reduce
     }
   })
 
+  const unhover = () => {
+    if (store.get().hovered === def.id) store.set({ hovered: null, focused: false })
+  }
+
   const handlers = {
     onPointerOver(e: ThreeEvent<PointerEvent>) {
       e.stopPropagation()
-      store.set({ hovered: def.id })
+      store.set({ hovered: def.id, focused: false })
       document.body.style.cursor = 'pointer'
     },
     onPointerOut() {
-      if (store.get().hovered === def.id) store.set({ hovered: null })
+      unhover()
       setPressed(def.id, false)
       document.body.style.cursor = ''
     },
@@ -142,10 +193,16 @@ export function Key({ def, slot, cols, rows, order, introAt, showCorners, reduce
       keySound(true, slot.w > 1)
       haptic()
     },
-    onPointerUp() {
+    onPointerUp(e: ThreeEvent<PointerEvent>) {
+      // A finger lifting off never sends pointerout, so hover would stick.
+      if (e.pointerType === 'touch') unhover()
       if (!store.get().pressed[def.id]) return
       setPressed(def.id, false)
       keySound(false, slot.w > 1)
+    },
+    onPointerCancel(e: ThreeEvent<PointerEvent>) {
+      if (e.pointerType === 'touch') unhover()
+      setPressed(def.id, false)
     },
     onClick(e: ThreeEvent<MouseEvent>) {
       e.stopPropagation()
@@ -168,6 +225,14 @@ export function Key({ def, slot, cols, rows, order, introAt, showCorners, reduce
           <pointLight ref={light} position={[0, 0.95, 0]} color="#ff3b1f" distance={3.2} decay={1.6} />
         </>
       )}
+      <mesh
+        ref={ringMesh}
+        geometry={ring}
+        material={ringMat}
+        position={[0, RING_Y, 0]}
+        renderOrder={1}
+        raycast={noRaycast}
+      />
       <group ref={cap}>
         <mesh geometry={geo} material={material} castShadow receiveShadow {...handlers} />
         <Legend def={def} w={slot.w - DIM.gap} d={slot.h - DIM.gap} showCorners={showCorners} />

@@ -38,7 +38,12 @@ export default function App() {
 
   useEffect(() => {
     document.title = TITLES[path]
-    if (sheetOpen) store.set({ hovered: null })
+    if (sheetOpen) {
+      // The keyboard goes inert under the panel, so pointerout/pointerup may
+      // never reach it: drop hover, focus and any held pointer press now.
+      store.set({ hovered: null, focused: false, pressed: {} })
+      document.body.style.cursor = ''
+    }
   }, [path, sheetOpen])
 
   usePhysicalKeyboard(sheetOpen)
@@ -64,7 +69,7 @@ export default function App() {
       <Sheet id="projects" open={path === '/projects'} title="Projects">
         <Projects />
       </Sheet>
-      <Sheet id="about" open={path === '/about'} title="About">
+      <Sheet id="about" open={path === '/about'} title="About" heading="Hi, I’m Jalil.">
         <About />
       </Sheet>
     </>
@@ -76,13 +81,16 @@ export default function App() {
  * its keycap, so sighted keyboard users can see where they are.
  */
 function KeyNav() {
-  const focus = (id: KeyId | null) => () => store.set({ hovered: id })
+  const onFocus = (id: KeyId) => () => store.set({ hovered: id, focused: true })
+  // Only clear what this link set, so a mouse hover elsewhere survives the blur.
+  const onBlur = (id: KeyId) => () =>
+    store.set((s) => (s.hovered === id ? { hovered: null, focused: false } : { focused: false }))
   return (
     <nav className="sr-only" aria-label="Main">
       <ul>
         {KEYS.filter((k) => k.action.type !== 'letter').map((k) => {
           const a = k.action
-          const common = { onFocus: focus(k.id), onBlur: focus(null) }
+          const common = { onFocus: onFocus(k.id), onBlur: onBlur(k.id) }
           if (a.type === 'route')
             return (
               <li key={k.id}>
@@ -98,10 +106,26 @@ function KeyNav() {
                 </a>
               </li>
             )
-          if (a.type === 'link' || a.type === 'mail')
+          if (a.type === 'link')
             return (
               <li key={k.id}>
-                <a href={a.href} {...common} {...(a.type === 'link' ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+                <a href={a.href} {...common} target="_blank" rel="noopener noreferrer">
+                  {k.hint}
+                </a>
+              </li>
+            )
+          if (a.type === 'mail')
+            return (
+              <li key={k.id}>
+                <a
+                  href={a.href}
+                  {...common}
+                  onClick={(e) => {
+                    // Same as the keycap: copy the address, then open the mail app.
+                    e.preventDefault()
+                    trigger(k.id)
+                  }}
+                >
                   {k.hint}
                 </a>
               </li>
