@@ -4,6 +4,8 @@ import type { KeyId } from '../keyboard/keys'
 export type AppState = {
   /** Key under the pointer (or focused via Tab). */
   hovered: KeyId | null
+  /** `hovered` came from keyboard focus (Tab), so the key shows a focus ring. */
+  focused: boolean
   /** Keys currently held down, by pointer or physical keyboard. */
   pressed: Partial<Record<KeyId, boolean>>
   /** Letters typed on the name keys. */
@@ -27,6 +29,7 @@ function readMuted() {
 
 let state: AppState = {
   hovered: null,
+  focused: false,
   pressed: {},
   typed: '',
   typedAt: 0,

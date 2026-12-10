@@ -1,6 +1,6 @@
 import { useEffect, useState, type CSSProperties } from 'react'
 import { profile } from '../data/profile'
-import { KEY_BY_ID } from '../keyboard/keys'
+import { KEY_BY_ID, KEY_COLORS } from '../keyboard/keys'
 import { setMuted, useStore } from '../lib/store'
 import { Icon } from './Icon'
 import { Keycap } from './Keycap'
@@ -21,8 +21,8 @@ export function Header() {
       </div>
       <Keycap
         size="sm"
-        color="#1c1c20"
-        ink="#e8e8e8"
+        color={KEY_COLORS.chrome.color}
+        ink={KEY_COLORS.chrome.ink}
         onClick={() => setMuted(!muted)}
         aria-label={muted ? 'Turn key sounds on' : 'Turn key sounds off'}
         aria-pressed={!muted}

@@ -1,4 +1,5 @@
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, CSSProperties, ReactNode } from 'react'
+import { KEY_COLORS } from '../keyboard/keys'
 import { haptic, keySound } from '../lib/sound'
 
 type Common = {
@@ -14,7 +15,7 @@ type AsLink = Common & { href: string } & AnchorHTMLAttributes<HTMLAnchorElement
 
 /** An HTML keycap that matches the 3D keys, for buttons and links in the UI. */
 export function Keycap(props: AsButton | AsLink) {
-  const { color = '#f4f2ee', ink = '#16161a', size = 'md', children, className = '', style: extra, ...rest } = props
+  const { color = KEY_COLORS.letter.color, ink = '#16161a', size = 'md', children, className = '', style: extra, ...rest } = props
   const style = { '--kc': color, '--kc-ink': ink, ...extra } as CSSProperties
   const cls = `kc kc-${size} ${className}`
   const down = () => {

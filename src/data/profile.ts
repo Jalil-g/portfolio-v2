@@ -19,8 +19,16 @@ export type Project = {
   highlights?: string[]
   tags: string[]
   image?: string
+  /** Intrinsic pixel size of `image`, so the browser can reserve space before it loads. */
+  imageSize?: { width: number; height: number }
+  /** `cover` (default) crops to fill the frame; `contain` shows the whole image on the dark backdrop. */
+  imageFit?: 'cover' | 'contain'
+  /** CSS object-position for cropped images, e.g. 'top' or 'left top'. */
+  imagePosition?: string
   link?: string
   nda?: boolean
+  /** Shown first, across the full width of the grid. Use on one project. */
+  featured?: boolean
   /** Accent used for the generated cover when there is no screenshot. */
   accent?: string
 }
@@ -39,6 +47,7 @@ export const projects: Project[] = [
     tags: ['Python', 'FastAPI', 'MongoDB Atlas', 'AI Agents', 'Security'],
     link: 'https://github.com/Jalil-g/Immune-Harness',
     accent: '#2f7a66',
+    featured: true,
   },
   {
     title: '49 Agents IDE',
@@ -61,6 +70,8 @@ export const projects: Project[] = [
     highlights: ['ETL pipelines feeding real-time dashboards with under 2 s latency'],
     tags: ['Python', 'PyTorch', 'FastAPI', 'SQL', 'Data Viz'],
     image: '/images/iata.webp',
+    imageSize: { width: 1400, height: 899 },
+    imageFit: 'contain',
     nda: true,
   },
   {
@@ -70,16 +81,9 @@ export const projects: Project[] = [
       'A full-stack app that pairs students for dinner based on shared interests. It replaced a university club’s manual Google Form matching and reached 400+ users.',
     tags: ['React', 'TypeScript', 'Tailwind', 'Node.js', 'Express', 'Prisma', 'PostgreSQL', 'Docker'],
     image: '/images/dws.webp',
+    imageSize: { width: 1400, height: 1078 },
+    imagePosition: 'top',
     link: 'https://github.com/Jalil-g/dinner-with-a-stranger',
-  },
-  {
-    title: 'Posely',
-    year: '2024',
-    summary:
-      'An AI pose-suggestion app. It analyzes body posture in real time with OpenCV and MediaPipe, and a custom PyTorch CNN trained on a 10K+ image dataset suggests better poses.',
-    tags: ['Python', 'PyTorch', 'OpenCV', 'MediaPipe', 'FastAPI', 'Computer Vision'],
-    image: '/images/posely.webp',
-    link: 'https://github.com/Jalil-g/Posely',
   },
   {
     title: 'Qarabağ vs Athletic Club Predictor',
@@ -88,6 +92,7 @@ export const projects: Project[] = [
       'An end-to-end football analytics pipeline. It scrapes FBRef match data, engineers features and trains XGBoost and SVM models to output Win / Draw / Loss probabilities.',
     tags: ['Python', 'Pandas', 'BeautifulSoup', 'Scikit-learn', 'XGBoost', 'SVM'],
     image: '/images/qarabag_bilbao.webp',
+    imageSize: { width: 1400, height: 788 },
     link: 'https://github.com/Jalil-g/match-prediction-champions-league-qarabag-vs-bilbao',
   },
   {
@@ -97,7 +102,19 @@ export const projects: Project[] = [
       'An interactive simulation of genetic drift and natural selection across generations, with a FastAPI backend and a 3D React front end.',
     tags: ['FastAPI', 'Python', 'NumPy', 'React', 'Vite', 'Three.js', 'Spline'],
     image: '/images/evolution_simulator.webp',
+    imageSize: { width: 1400, height: 788 },
+    imagePosition: 'left top',
     link: 'https://github.com/Jalil-g/evolution-simulation',
+  },
+  {
+    title: 'Posely',
+    year: '2024',
+    summary:
+      'An AI pose-suggestion app. It analyzes body posture in real time with OpenCV and MediaPipe, and a custom PyTorch CNN trained on a 10K+ image dataset suggests better poses.',
+    tags: ['Python', 'PyTorch', 'OpenCV', 'MediaPipe', 'FastAPI', 'Computer Vision'],
+    image: '/images/posely.webp',
+    imageSize: { width: 1400, height: 991 },
+    link: 'https://github.com/Jalil-g/Posely',
   },
 ]
 

@@ -38,15 +38,33 @@ export type KeyDef = {
   hint: string
 }
 
-const LETTER = { color: '#f4f2ee', ink: '#7c6cf0' }
+/**
+ * The keycap palette, shared by the 3D keys and every HTML keycap in the UI.
+ * `ink` is the legend colour and must hold at least 4.5:1 against `color`
+ * for text-bearing keys.
+ */
+export const KEY_COLORS = {
+  github: { color: '#232327', ink: '#ffffff' },
+  linkedin: { color: '#0a66c2', ink: '#ffffff' },
+  resume: { color: '#2f7a66', ink: '#ffffff' },
+  heart: { color: '#240404', ink: '#ffffff' },
+  letter: { color: '#f4f2ee', ink: '#7c6cf0' },
+  // Dark ink: white on this yellow is under 2:1.
+  projects: { color: '#f2b705', ink: '#2b1f00' },
+  about: { color: '#8b7cf6', ink: '#ffffff' },
+  hire: { color: '#f2701b', ink: '#ffffff' },
+  /** Neutral utility keys: mute, back. */
+  chrome: { color: '#1c1c20', ink: '#ececec' },
+} as const
+
+const LETTER = KEY_COLORS.letter
 
 export const KEYS: KeyDef[] = [
   {
     id: 'github',
     icon: 'github',
     corner: 'G',
-    color: '#232327',
-    ink: '#ffffff',
+    ...KEY_COLORS.github,
     action: { type: 'link', href: profile.github },
     hotkeys: ['g'],
     hint: 'GitHub ↗ github.com/Jalil-g',
@@ -55,8 +73,7 @@ export const KEYS: KeyDef[] = [
     id: 'linkedin',
     label: 'in',
     corner: 'N',
-    color: '#0a66c2',
-    ink: '#ffffff',
+    ...KEY_COLORS.linkedin,
     action: { type: 'link', href: profile.linkedin },
     hotkeys: ['n'],
     hint: 'LinkedIn ↗ in/jljalil',
@@ -66,8 +83,7 @@ export const KEYS: KeyDef[] = [
     label: 'Resume',
     icon: 'arrow',
     corner: 'R',
-    color: '#2f7a66',
-    ink: '#ffffff',
+    ...KEY_COLORS.resume,
     action: { type: 'link', href: profile.resume },
     hotkeys: ['r'],
     hint: 'Resume ↗ open the PDF',
@@ -76,8 +92,7 @@ export const KEYS: KeyDef[] = [
     id: 'heart',
     icon: 'heart',
     corner: 'H',
-    color: '#240404',
-    ink: '#ffffff',
+    ...KEY_COLORS.heart,
     action: { type: 'heart' },
     hotkeys: ['h'],
     hint: 'Send some love',
@@ -91,8 +106,7 @@ export const KEYS: KeyDef[] = [
     id: 'projects',
     label: 'Projects',
     corner: 'P',
-    color: '#f2b705',
-    ink: '#ffffff',
+    ...KEY_COLORS.projects,
     action: { type: 'route', to: '/projects' },
     hotkeys: ['p'],
     hint: 'Projects: things I have built',
@@ -101,8 +115,7 @@ export const KEYS: KeyDef[] = [
     id: 'about',
     label: 'About',
     corner: '?',
-    color: '#8b7cf6',
-    ink: '#ffffff',
+    ...KEY_COLORS.about,
     action: { type: 'route', to: '/about' },
     hotkeys: ['?', '/'],
     hint: 'About: experience & skills',
@@ -111,8 +124,7 @@ export const KEYS: KeyDef[] = [
     id: 'hire',
     label: 'Hire Me',
     icon: 'enter',
-    color: '#f2701b',
-    ink: '#ffffff',
+    ...KEY_COLORS.hire,
     action: { type: 'mail', href: mailto },
     hotkeys: ['enter'],
     hint: `Hire me ✉ ${profile.email}`,

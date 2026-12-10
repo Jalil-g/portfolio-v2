@@ -1,4 +1,4 @@
-import { ExtrudeGeometry, Shape, Path, type BufferGeometry } from 'three'
+import { ExtrudeGeometry, Shape, ShapeGeometry, Path, type BufferGeometry } from 'three'
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 import { mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 
@@ -43,7 +43,7 @@ export function keycapGeometry(w: number, d: number): BufferGeometry {
   return geo
 }
 
-function roundedRect<T extends Path>(target: T, w: number, d: number, r: number): T {
+export function roundedRect<T extends Path>(target: T, w: number, d: number, r: number): T {
   const x = -w / 2
   const y = -d / 2
   target.moveTo(x + r, y)
@@ -79,6 +79,26 @@ export function frameGeometry(w: number, d: number): BufferGeometry {
   // Extruded along +z; stand it up so the top face is at y = frameTop.
   geo.rotateX(-Math.PI / 2)
   geo.translate(0, DIM.frameTop - DIM.frameDepth + bevel, 0)
+  return geo
+}
+
+const ringCache = new Map<string, BufferGeometry>()
+
+/**
+ * Flat focus ring tracing the outline of a keycap footprint of `w` × `d`,
+ * just outside it. Built in the XZ plane, facing up.
+ */
+export function ringGeometry(w: number, d: number): BufferGeometry {
+  const id = `${w}:${d}`
+  const hit = ringCache.get(id)
+  if (hit) return hit
+  const outer = 0.11
+  const inner = 0.03
+  const shape = roundedRect(new Shape(), w + outer, d + outer, 0.12 + outer / 2)
+  shape.holes.push(roundedRect(new Path(), w + inner, d + inner, 0.12 + inner / 2))
+  const geo = new ShapeGeometry(shape, 10)
+  geo.rotateX(-Math.PI / 2)
+  ringCache.set(id, geo)
   return geo
 }
 
