@@ -1,25 +1,41 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { KEY_COLORS } from '../keyboard/keys'
 import { goHome } from '../lib/router'
 import { Icon } from './Icon'
 import { Keycap } from './Keycap'
 
-type Props = { id: string; open: boolean; title: string; children: ReactNode }
+type Props = {
+  id: string
+  open: boolean
+  /** Short name of the sheet. */
+  title: string
+  /** Visible heading; defaults to `title`. */
+  heading?: ReactNode
+  children: ReactNode
+}
 
 /** Full-screen panel that slides over the keyboard. Esc is handled globally. */
-export function Sheet({ id, open, title, children }: Props) {
+export function Sheet({ id, open, title, heading, children }: Props) {
   const [mounted, setMounted] = useState(open)
   const [shown, setShown] = useState(false)
-  const heading = useRef<HTMLHeadingElement>(null)
+  const headingRef = useRef<HTMLHeadingElement>(null)
   const scroller = useRef<HTMLDivElement>(null)
+  const returnTo = useRef<HTMLElement | null>(null)
 
   useEffect(() => {
     if (open) {
+      // Remember where focus was so closing the sheet can put it back.
+      const active = document.activeElement
+      returnTo.current = active instanceof HTMLElement && active !== document.body ? active : null
       setMounted(true)
       // Two frames so the enter transition starts from the hidden state.
       const raf = requestAnimationFrame(() => requestAnimationFrame(() => setShown(true)))
       return () => cancelAnimationFrame(raf)
     }
     setShown(false)
+    const prev = returnTo.current
+    returnTo.current = null
+    if (prev?.isConnected) prev.focus({ preventScroll: true })
     const t = window.setTimeout(() => setMounted(false), 380)
     return () => clearTimeout(t)
   }, [open])
@@ -27,7 +43,7 @@ export function Sheet({ id, open, title, children }: Props) {
   useEffect(() => {
     if (!shown) return
     scroller.current?.scrollTo(0, 0)
-    heading.current?.focus({ preventScroll: true })
+    headingRef.current?.focus({ preventScroll: true })
   }, [shown])
 
   if (!mounted) return null
@@ -37,12 +53,15 @@ export function Sheet({ id, open, title, children }: Props) {
       <div className="sheet-scroll" ref={scroller}>
         <div className="sheet-inner">
           <div className="sheet-bar">
-            <Keycap size="sm" color="#1c1c20" ink="#ececec" onClick={goHome} aria-label="Back to the keyboard">
+            <Keycap size="sm" {...KEY_COLORS.chrome} onClick={goHome} aria-label="Back to the keyboard">
               <Icon name="back" size={15} />
-              <span className="kc-label">esc</span>
+              <span className="kc-label">
+                <span className="kc-hover-only">esc</span>
+                <span className="kc-touch-only">back</span>
+              </span>
             </Keycap>
-            <h2 id={`${id}-title`} ref={heading} tabIndex={-1}>
-              {title}
+            <h2 id={`${id}-title`} ref={headingRef} tabIndex={-1}>
+              {heading ?? title}
             </h2>
           </div>
           {children}

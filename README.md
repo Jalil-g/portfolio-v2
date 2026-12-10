@@ -34,7 +34,9 @@ My portfolio is a 3D mechanical keyboard. Every link is a key you can press.
 
 Everything personal lives in [`src/data/profile.ts`](src/data/profile.ts): links, email, projects, experience and skills. Keys and both layouts are in [`src/keyboard/keys.ts`](src/keyboard/keys.ts). To add a key, add an entry to `KEYS` and give it a slot in `LAYOUTS.wide` and `LAYOUTS.tall`.
 
-Project screenshots go in `public/images/` (WebP, ~1400px wide). A project without an image gets a generated keycap cover.
+Project screenshots go in `public/images/` (WebP, ~1400px wide); give each one its `imageSize` so the page does not jump while it loads. A project without an image gets a generated keycap cover. Mark one project `featured: true` to show it first at full width. Set `imageFit: 'contain'` to show a screenshot whole instead of cropped, or `imagePosition` (for example `'top'`) to choose which part of a cropped one stays visible.
+
+Keycap colours, for the 3D keys and every HTML keycap, come from `KEY_COLORS` in `src/keyboard/keys.ts`. Change a colour there and it changes everywhere.
 
 ## Development
 
