@@ -49,8 +49,7 @@ export const KEY_COLORS = {
   resume: { color: '#2f7a66', ink: '#ffffff' },
   heart: { color: '#240404', ink: '#ffffff' },
   letter: { color: '#f4f2ee', ink: '#7c6cf0' },
-  // Dark ink: white on this yellow is under 2:1.
-  projects: { color: '#f2b705', ink: '#2b1f00' },
+  projects: { color: '#a87600', ink: '#ffffff' },
   about: { color: '#8b7cf6', ink: '#ffffff' },
   hire: { color: '#f2701b', ink: '#ffffff' },
   /** Neutral utility keys: mute, back. */
