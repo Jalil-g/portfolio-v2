@@ -12,7 +12,7 @@ My portfolio is a 3D mechanical keyboard. Every link is a key you can press.
 | --- | --- | --- |
 | **J A L I L** | Types my name on the little display (type the whole thing for a surprise) | `J` `A` `L` `I` |
 | **Projects** | Opens the projects panel (`/projects`) | `P` |
-| **About** | Experience, education and skills (`/about`) | `?` |
+| **About** | Experience, education, awards and skills (`/about`) | `?` |
 | **Resume** | Opens the PDF | `R` |
 | **GitHub** | github.com/Jalil-g | `G` |
 | **in** | LinkedIn | `N` |

@@ -847,7 +847,7 @@ p {
   color: var(--text);
 }
 
-/* Ruled rows with a date column, shared by experience and education. */
+/* Ruled rows with a date column, shared by experience, education and awards. */
 .timeline {
   list-style: none;
   margin: 0;
@@ -898,6 +898,11 @@ p {
   align-items: flex-start;
   gap: 2px;
   margin-bottom: 0;
+}
+
+.edu .role .role-detail {
+  color: var(--dim);
+  font-size: 14px;
 }
 
 /* Skills: label column lines up with the date column above. */

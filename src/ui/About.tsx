@@ -1,4 +1,4 @@
-import { education, experience, mailto, profile, skills, spoken } from '../data/profile'
+import { awards, education, experience, mailto, profile, skills, spoken } from '../data/profile'
 import { KEY_COLORS } from '../keyboard/keys'
 import { Icon } from './Icon'
 import { Keycap } from './Keycap'
@@ -8,10 +8,12 @@ export function About() {
     <div className="about">
       <section className="about-intro">
         <p>
-          I’m a software and AI engineer, currently doing my MEng in Computer Science at Cornell Tech. Before that I
-          studied Statistics and Computer Science at McGill, where I worked on ML and data-science projects with
-          Michelin and IATA and did reinforcement-learning research. I’ve also shipped software at Deloitte and IOMETE
-          (YC W22).
+          I’m a software and AI engineer doing my MEng in Computer Science at Cornell Tech. I build AI agents and the
+          evals that keep them honest: most recently a forward-deployed agent for Michelin that books tire inspections,
+          and research on what agents should remember through context compaction. Before Cornell I studied Statistics
+          and Computer Science at McGill, did reinforcement-learning research, and shipped software at Deloitte and
+          IOMETE (YC W22). I also helped launch 49 Agents IDE to 600+ GitHub stars and won the Reactor × Google World
+          Models Hackathon with History Guesser.
         </p>
         <div className="contact-row">
           <Keycap href={mailto} {...KEY_COLORS.hire}>
@@ -64,6 +66,24 @@ export function About() {
               <div className="role">
                 <strong>{e.school}</strong>
                 <span>{e.degree}</span>
+                {e.detail && <span className="role-detail">{e.detail}</span>}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section aria-labelledby="awards">
+        <h3 id="awards" className="section-title">
+          Awards
+        </h3>
+        <ol className="timeline edu">
+          {awards.map((a) => (
+            <li key={a.event}>
+              <div className="when">{a.when}</div>
+              <div className="role">
+                <strong>{a.title}</strong>
+                <span>{a.event}</span>
               </div>
             </li>
           ))}
