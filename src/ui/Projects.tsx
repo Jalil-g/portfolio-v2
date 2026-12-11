@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react'
 import { profile, projects, type Project } from '../data/profile'
 import { KEY_COLORS } from '../keyboard/keys'
+import { ContextDiagram, ImmuneDiagram } from './Diagrams'
 import { Icon } from './Icon'
 import { Keycap } from './Keycap'
 
@@ -28,7 +29,11 @@ function ProjectCard({ p }: { p: Project }) {
   return (
     <li className={p.featured ? 'project is-featured' : 'project'}>
       <div className={p.imageFit === 'contain' ? 'project-media is-contain' : 'project-media'}>
-        {p.image ? (
+        {p.diagram ? (
+          <div className="cover cover-diagram" style={{ '--accent': p.accent ?? KEY_COLORS.hire.color } as CSSProperties}>
+            {p.diagram === 'immune' ? <ImmuneDiagram /> : <ContextDiagram />}
+          </div>
+        ) : p.image ? (
           <img
             src={p.image}
             alt={`Screenshot of ${p.title}`}

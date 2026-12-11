@@ -796,6 +796,16 @@ p {
     radial-gradient(120% 100% at 25% 15%, color-mix(in oklab, var(--accent), white 8%), color-mix(in oklab, var(--accent), black 62%));
 }
 
+.cover-diagram {
+  padding: 4%;
+}
+
+.cover-diagram .diagram {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 .cover-keys {
   display: flex;
   gap: 1.8cqi;

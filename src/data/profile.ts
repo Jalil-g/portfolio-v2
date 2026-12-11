@@ -29,6 +29,8 @@ export type Project = {
   nda?: boolean
   /** Shown first, across the full width of the grid. Use on one project. */
   featured?: boolean
+  /** Architecture drawing shown instead of a screenshot (see src/ui/Diagrams.tsx). */
+  diagram?: 'immune' | 'context'
   /** Accent used for the generated cover when there is no screenshot. */
   accent?: string
 }
@@ -46,6 +48,7 @@ export const projects: Project[] = [
     ],
     tags: ['Python', 'FastAPI', 'MongoDB Atlas', 'AI Agents', 'Security'],
     link: 'https://github.com/Jalil-g/Immune-Harness',
+    diagram: 'immune',
     accent: '#2f7a66',
     featured: true,
   },
@@ -90,6 +93,7 @@ export const projects: Project[] = [
     ],
     tags: ['Python', 'LLMs', 'AI Agents', 'Evaluation'],
     link: 'https://github.com/Jalil-g/dl-project',
+    diagram: 'context',
     accent: '#8b7cf6',
   },
   {
