@@ -4,7 +4,7 @@ export const profile = {
   name: 'Jalil Jabbarli',
   tagline: 'Software & AI engineer',
   current: 'MEng Computer Science @ Cornell Tech',
-  email: 'jalil.jabbarli32@gmail.com',
+  email: 'jj864@cornell.edu',
   github: 'https://github.com/Jalil-g',
   linkedin: 'https://www.linkedin.com/in/jljalil/',
   resume: '/Jalil_Jabbarli_Resume.pdf',
@@ -16,7 +16,8 @@ export type Project = {
   title: string
   year: string
   summary: string
-  highlights?: string[]
+  /** Short award line shown as a gold badge above the title, e.g. a hackathon win. */
+  award?: string
   tags: string[]
   image?: string
   /** Intrinsic pixel size of `image`, so the browser can reserve space before it loads. */
@@ -37,31 +38,23 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    title: 'Immune Harness',
+    title: 'AI Agent Context Management',
     year: '2026',
     summary:
-      'A security layer for AI agents. It checks every tool call before it runs and blocks the risky ones. When a new attack is caught, it writes or rewrites a policy to cover the variant and tests it before it goes live.',
-    highlights: [
-      'Stops repeat threats 2.6× faster in testing',
-      'FastAPI gateway combining policy checks with Jev risk scoring (30/30 live test cases)',
-      'Led 4 engineers: 8 pull requests merged in 8 hours',
-    ],
-    tags: ['Python', 'FastAPI', 'MongoDB Atlas', 'AI Agents', 'Security'],
-    link: 'https://github.com/Jalil-g/Immune-Harness',
-    diagram: 'immune',
-    accent: '#2f7a66',
+      'Research on what an AI agent should keep when its context gets compacted. A cheap LLM gate decides which user instructions must survive, cutting extraction calls by 27% at 0.976 recall. Ongoing: now testing a new architecture.',
+    tags: ['Python', 'LLMs', 'AI Agents', 'Evaluation'],
+    link: 'https://github.com/Jalil-g/dl-project',
+    diagram: 'context',
     featured: true,
+    accent: '#8b7cf6',
   },
   {
     title: 'History Guesser',
     year: '2026',
     summary:
-      'Winner of the Reactor × Google World Models Hackathon. You walk through a live, AI-generated moment in history, video call a local for clues, then guess where and when you are.',
-    highlights: [
-      '20 scenes across 4,500 years, each grounded in a verified quote from H.G. Wells’ A Short History of the World',
-      'Reactor world models for the walkable scene, lip-synced avatars for the locals, Gemini Live as voice fallback',
-    ],
+      'Walk through a live, AI-generated moment in history, video call a local for clues, then guess where and when you are. Built on Reactor world models and Gemini.',
     tags: ['TypeScript', 'Next.js', 'React', 'Gemini', 'World Models'],
+    award: 'Winner, Reactor × Google Hackathon',
     image: '/images/history_guesser.webp',
     imageSize: { width: 1400, height: 788 },
     link: 'https://github.com/Jalil-g/History-guessr',
@@ -70,11 +63,7 @@ export const projects: Project[] = [
     title: '49 Agents IDE',
     year: '2026',
     summary:
-      'An open-source 2D IDE for managing AI coding agents, terminals, git and files across projects and machines. Grew to 600+ GitHub stars.',
-    highlights: [
-      'Designed core features and led the Hacker News / Product Hunt launches',
-      'Terminal security patch (localhost binding + per-process auth) blocked all 4 tested attack paths',
-    ],
+      'An open-source 2D IDE for managing AI coding agents, terminals, git and files across projects and machines. I led the Hacker News and Product Hunt launches that grew it to 600+ GitHub stars.',
     tags: ['Node.js', 'WebSockets', 'tmux'],
     image: '/images/49agents.webp',
     imageSize: { width: 1400, height: 833 },
@@ -83,25 +72,20 @@ export const projects: Project[] = [
     accent: '#f2701b',
   },
   {
-    title: 'AI Agent Context Management',
+    title: 'Immune Harness',
     year: '2026',
     summary:
-      'Research on what an AI agent should keep when its context gets compacted. An LLM gate decides which user instructions must survive, so long conversations stop silently dropping them.',
-    highlights: [
-      'Cut extraction calls by 27% at 0.976 recall',
-      'A/B tested a 3-question gate on replayed multi-turn conversations, cutting false alarms by 78%',
-    ],
-    tags: ['Python', 'LLMs', 'AI Agents', 'Evaluation'],
-    link: 'https://github.com/Jalil-g/dl-project',
-    diagram: 'context',
-    accent: '#8b7cf6',
+      'A security layer for AI agents. It checks every tool call before it runs and blocks the risky ones. When a new attack is caught, it writes or rewrites a policy to cover the variant, so repeat threats are stopped 2.6× faster.',
+    tags: ['Python', 'FastAPI', 'MongoDB Atlas', 'AI Agents', 'Security'],
+    link: 'https://github.com/Jalil-g/Immune-Harness',
+    diagram: 'immune',
+    accent: '#2f7a66',
   },
   {
     title: 'Air-Traffic Safety Analytics',
     year: '2025',
     summary:
       'Consulting project with the International Air Transport Association (IATA): analyzing 100K+ flight trajectories to find air-traffic safety patterns under sparse TCAS event labels.',
-    highlights: ['ETL pipelines feeding real-time dashboards with under 2 s latency'],
     tags: ['Python', 'PyTorch', 'FastAPI', 'SQL', 'Data Viz'],
     image: '/images/iata.webp',
     imageSize: { width: 1400, height: 899 },

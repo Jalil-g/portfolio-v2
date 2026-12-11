@@ -586,8 +586,7 @@ p {
   border: 1px solid var(--line);
 }
 
-/* Orange square bullets, used by project highlights and the experience timeline. */
-.highlights,
+/* Orange square bullets, used by the experience timeline. */
 .bullets {
   list-style: none;
   margin: 0;
@@ -598,13 +597,11 @@ p {
   color: var(--text-2);
 }
 
-.highlights li,
 .bullets li {
   position: relative;
   padding-left: 18px;
 }
 
-.highlights li::before,
 .bullets li::before {
   content: '';
   position: absolute;
@@ -728,8 +725,17 @@ p {
   line-height: 1.6;
 }
 
-.highlights {
-  font-size: 14px;
+.project .award {
+  align-self: flex-start;
+  margin: 0;
+  padding: 4px 12px;
+  border-radius: var(--r-sm);
+  color: #ffd98a;
+  background: rgba(242, 183, 5, 0.12);
+  border: 1px solid rgba(242, 183, 5, 0.35);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
 }
 
 .project-actions {

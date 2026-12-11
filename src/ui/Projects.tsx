@@ -56,15 +56,13 @@ function ProjectCard({ p }: { p: Project }) {
             </span>
           )}
         </div>
+        {p.award && (
+          <p className="award">
+            <span aria-hidden>🏆</span> {p.award}
+          </p>
+        )}
         <h3>{p.title}</h3>
         <p>{p.summary}</p>
-        {p.highlights && (
-          <ul className="highlights">
-            {p.highlights.map((h) => (
-              <li key={h}>{h}</li>
-            ))}
-          </ul>
-        )}
         <ul className="tags" aria-label="Built with">
           {p.tags.map((t) => (
             <li key={t}>{t}</li>
