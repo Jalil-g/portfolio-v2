@@ -69,7 +69,7 @@ export default function App() {
       <Sheet id="projects" open={path === '/projects'} title="Projects">
         <Projects />
       </Sheet>
-      <Sheet id="about" open={path === '/about'} title="About" heading="Hi, I’m Jalil.">
+      <Sheet id="about" open={path === '/about'} title="About" heading="I build AI agents and the evals that keep them honest" page>
         <About />
       </Sheet>
     </>
