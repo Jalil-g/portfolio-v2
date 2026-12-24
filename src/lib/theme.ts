@@ -91,19 +91,22 @@ function open() {
 
 /**
  * The first time a browser draws the circle, it stops here and there to build the graphics code for
- * it. When a frame comes late, hold the circle back by as much, so that it waits instead of jumping.
+ * it. After such a stop, go on from where the circle was, so that it waits instead of jumping.
  */
 function keepSteady(anim: Animation) {
+  // When the last frame was drawn, and how far the circle had come in it.
   let last = performance.now()
+  let seen = 0
   // On a device that is slow all the way through, being on time matters more.
   let patience = 600
   const check = (now: number) => {
     if (circle?.anim !== anim) return
     const late = Math.min(now - last - 34, patience)
     if (late > 0) {
-      anim.currentTime = Number(anim.currentTime) - late * anim.playbackRate
+      anim.currentTime = seen + (now - last - late) * anim.playbackRate
       patience -= late
     }
+    seen = Number(anim.currentTime)
     last = now
     requestAnimationFrame(check)
   }

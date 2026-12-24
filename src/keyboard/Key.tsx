@@ -89,7 +89,8 @@ export function Key({ def, slot, from, cols, rows, order, introAt, showCorners, 
     focus: 0,
     /** Theme change: has the circle passed this key yet, and the key's ride on the wave behind it. */
     passed: false,
-    pushUntil: 0,
+    /** Seconds left of the push. Not a time to stop at: the scene's clock restarts after every pause. */
+    push: 0,
     waveY: 0,
     waveV: 0,
   })
@@ -167,13 +168,14 @@ export function Key({ def, slot, from, cols, rows, order, introAt, showCorners, 
     root.current.position.set(a.x, hop + a.dropY, a.z)
 
     // Theme change: the circle passes, and leaves a gentle wave in the keys.
+    a.push -= dt
     if (!s.switching) a.passed = false
     else if (!a.passed && circlePassed(onPage(cap.current, 0, state), (slot.w / 2) * state.camera.zoom)) {
       a.passed = true
-      a.pushUntil = t + WAVE.push
+      a.push = WAVE.push
     }
     const step = Math.min(dt, 1 / 30)
-    a.waveV += (((t < a.pushUntil ? WAVE.lift : 0) - a.waveY) * 90 - a.waveV * 19) * step
+    a.waveV += (((a.push > 0 ? WAVE.lift : 0) - a.waveY) * 90 - a.waveV * 19) * step
     a.waveY += a.waveV * step
     const lean = (WAVE.lean * a.waveY) / far
     cap.current.rotation.set(lean * away.z, 0, -lean * away.x)
