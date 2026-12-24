@@ -1,9 +1,9 @@
 import type { CSSProperties } from 'react'
 import { profile, projects, type Project } from '../data/profile'
 import { KEY_COLORS } from '../keyboard/keys'
+import { Button } from './Button'
 import { ContextDiagram, ImmuneDiagram } from './Diagrams'
 import { Icon } from './Icon'
-import { Keycap } from './Keycap'
 
 export function Projects() {
   return (
@@ -15,11 +15,11 @@ export function Projects() {
         ))}
       </ol>
       <div className="sheet-foot">
-        <Keycap href={profile.github} target="_blank" rel="noopener noreferrer" {...KEY_COLORS.github}>
+        <Button href={profile.github} target="_blank" rel="noopener noreferrer">
           <Icon name="github" size={17} />
           More on GitHub
           <Icon name="arrow" size={14} />
-        </Keycap>
+        </Button>
       </div>
     </>
   )
@@ -70,11 +70,11 @@ function ProjectCard({ p }: { p: Project }) {
         </ul>
         <div className="project-actions">
           {p.link ? (
-            <Keycap href={p.link} target="_blank" rel="noopener noreferrer" size="sm">
+            <Button href={p.link} target="_blank" rel="noopener noreferrer" size="sm">
               <Icon name="github" size={15} />
               View on GitHub
               <Icon name="arrow" size={12} />
-            </Keycap>
+            </Button>
           ) : p.nda ? (
             <p className="locked">
               <Icon name="lock" size={14} /> Code and data are under NDA

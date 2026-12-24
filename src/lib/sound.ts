@@ -1,4 +1,4 @@
-import { store } from './store'
+import { setMuted, store } from './store'
 
 /*
  * Clicky mechanical switch, synthesized so there is no audio file to download.
@@ -160,4 +160,11 @@ export function keySound(down = true, wide = false) {
 
 export function haptic() {
   navigator.vibrate?.(8)
+}
+
+/** Mute or unmute the keys. Unmuting clicks once, so you hear that it worked. */
+export function toggleSound() {
+  const muted = !store.get().muted
+  setMuted(muted)
+  if (!muted) keySound(true)
 }

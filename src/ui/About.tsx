@@ -1,7 +1,6 @@
 import { awards, education, experience, mailto, profile, skills, spoken } from '../data/profile'
-import { KEY_COLORS } from '../keyboard/keys'
+import { Button } from './Button'
 import { Icon } from './Icon'
-import { Keycap } from './Keycap'
 
 export function About() {
   return (
@@ -16,18 +15,18 @@ export function About() {
           Models Hackathon with History Guesser.
         </p>
         <div className="contact-row">
-          <Keycap href={mailto} {...KEY_COLORS.hire}>
+          <Button href={mailto} tint="hire">
             <Icon name="mail" size={16} /> Email me
-          </Keycap>
-          <Keycap href={profile.linkedin} target="_blank" rel="noopener noreferrer" {...KEY_COLORS.linkedin}>
+          </Button>
+          <Button href={profile.linkedin} target="_blank" rel="noopener noreferrer" tint="linkedin">
             <span className="in-mark">in</span> LinkedIn
-          </Keycap>
-          <Keycap href={profile.github} target="_blank" rel="noopener noreferrer" {...KEY_COLORS.github}>
+          </Button>
+          <Button href={profile.github} target="_blank" rel="noopener noreferrer">
             <Icon name="github" size={16} /> GitHub
-          </Keycap>
-          <Keycap href={profile.resume} target="_blank" rel="noopener noreferrer" {...KEY_COLORS.resume}>
+          </Button>
+          <Button href={profile.resume} target="_blank" rel="noopener noreferrer" tint="resume">
             <Icon name="doc" size={16} /> Resume
-          </Keycap>
+          </Button>
         </div>
       </section>
 

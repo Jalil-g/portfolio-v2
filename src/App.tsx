@@ -4,7 +4,7 @@ import { trigger } from './keyboard/actions'
 import { hintFor, KEYS, keyForHotkey, LAYOUTS, pickLayout, type KeyId } from './keyboard/keys'
 import { goHome, navigate, usePath, type Path } from './lib/router'
 import { setPressed, store, useStore } from './lib/store'
-import { keySound } from './lib/sound'
+import { keySound, toggleSound } from './lib/sound'
 import { About } from './ui/About'
 import { FlatKeyboard } from './ui/FlatKeyboard'
 import { Display, Header, Hearts, Toast } from './ui/Hud'
@@ -169,6 +169,7 @@ function usePhysicalKeyboard(sheetOpen: boolean) {
         if (held.has(e.code)) e.preventDefault()
         return
       }
+      if (e.key.toLowerCase() === 'm') return toggleSound()
       const id = keyForHotkey(e.key)
       if (!id) return
       e.preventDefault()

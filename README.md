@@ -25,7 +25,7 @@ My portfolio is a 3D mechanical keyboard. Every link is a key you can press.
 
 - **Real 3D, built in code.** The keycaps, the machined case and the lighting are generated with three.js and React Three Fiber. Nothing comes from an external scene file.
 - **Works on phones.** Below ~620px or in portrait, the keys reflow from a 5×3 board into a 3×5 one and the camera angle steepens, so every key is big enough to tap. The camera always fits the board between the header and the display.
-- **Sounds like a clicky switch.** Each press is synthesized with Web Audio: a click-leaf snap, then the bottom-out on the plate, then a softer upstroke on release. Wide keys add stabilizer rattle. There are no audio files, and a mute toggle is in the corner.
+- **Sounds like a clicky switch.** Each press is synthesized with Web Audio: a click-leaf snap, then the bottom-out on the plate, then a softer upstroke on release. Wide keys add stabilizer rattle. There are no audio files, and the speaker in the corner (or the M key) mutes them.
 - **Type on your own keyboard.** Keys go down as you type.
 - **Accessible.** Hidden, focusable links mirror every key for screen readers and the Tab key; focusing one lights up its keycap. Browsers without WebGL get a flat HTML keyboard, and `prefers-reduced-motion` turns off the intro animation and floating.
 - **Fast first paint.** The header and display render immediately while the 3D scene (three.js) loads as a separate chunk.
@@ -36,7 +36,7 @@ Everything personal lives in [`src/data/profile.ts`](src/data/profile.ts): links
 
 Project screenshots go in `public/images/` (WebP, ~1400px wide); give each one its `imageSize` so the page does not jump while it loads. Set `diagram` to show an architecture drawing from `src/ui/Diagrams.tsx` instead; a project with neither gets a generated keycap cover. Mark one project `featured: true` to show it first at full width. Set `imageFit: 'contain'` to show a screenshot whole instead of cropped, or `imagePosition` (for example `'top'`) to choose which part of a cropped one stays visible.
 
-Keycap colours, for the 3D keys and every HTML keycap, come from `KEY_COLORS` in `src/keyboard/keys.ts`. Change a colour there and it changes everywhere.
+Keycap colours, for the 3D keys and the flat fallback keyboard, come from `KEY_COLORS` in `src/keyboard/keys.ts`. Change a colour there and it changes everywhere.
 
 ## Development
 
@@ -69,5 +69,5 @@ src/
     sound.ts             synthesized mechanical switch sounds
     store.ts, router.ts  tiny state store and history router
     theme.ts             dark/light switch, and the circle the new theme opens in
-  ui/                    header, display, panels, HTML keycaps, fallback keyboard
+  ui/                    header, display, panels, buttons, fallback keyboard
 ```

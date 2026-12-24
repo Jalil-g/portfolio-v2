@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { KEY_COLORS } from '../keyboard/keys'
 import { goHome } from '../lib/router'
+import { Button } from './Button'
 import { Icon } from './Icon'
-import { Keycap } from './Keycap'
 
 type Props = {
   id: string
@@ -53,13 +52,11 @@ export function Sheet({ id, open, title, heading, children }: Props) {
       <div className="sheet-scroll" ref={scroller}>
         <div className="sheet-inner">
           <div className="sheet-bar">
-            <Keycap size="sm" {...KEY_COLORS.chrome} onClick={goHome} aria-label="Back to the keyboard">
+            <Button size="sm" onClick={goHome} aria-label="Back to the keyboard">
               <Icon name="back" size={15} />
-              <span className="kc-label">
-                <span className="kc-hover-only">esc</span>
-                <span className="kc-touch-only">back</span>
-              </span>
-            </Keycap>
+              <span className="hover-only">esc</span>
+              <span className="touch-only">back</span>
+            </Button>
             <h2 id={`${id}-title`} ref={headingRef} tabIndex={-1}>
               {heading ?? title}
             </h2>

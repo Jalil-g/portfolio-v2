@@ -1,12 +1,10 @@
 import { useEffect, useState, type CSSProperties } from 'react'
 import { profile } from '../data/profile'
-import { hintFor, KEY_BY_ID, KEY_COLORS } from '../keyboard/keys'
-import { setMuted, useStore } from '../lib/store'
-import { Icon } from './Icon'
-import { Keycap } from './Keycap'
+import { hintFor, KEY_BY_ID } from '../keyboard/keys'
+import { useStore } from '../lib/store'
+import { SoundButton } from './SoundButton'
 
 export function Header() {
-  const muted = useStore((s) => s.muted)
   return (
     <header className="hud-header">
       <div className="brand">
@@ -19,17 +17,7 @@ export function Header() {
           <span className="nowrap">{profile.current}</span>
         </p>
       </div>
-      <Keycap
-        size="sm"
-        color={KEY_COLORS.chrome.color}
-        ink={KEY_COLORS.chrome.ink}
-        onClick={() => setMuted(!muted)}
-        aria-label={muted ? 'Turn key sounds on' : 'Turn key sounds off'}
-        aria-pressed={!muted}
-        title={muted ? 'Sound off' : 'Sound on'}
-      >
-        <Icon name={muted ? 'soundOff' : 'soundOn'} size={17} />
-      </Keycap>
+      <SoundButton />
     </header>
   )
 }

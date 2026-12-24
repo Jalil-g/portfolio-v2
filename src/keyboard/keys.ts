@@ -39,7 +39,7 @@ export type KeyDef = {
 }
 
 /**
- * The keycap palette, shared by the 3D keys and every HTML keycap in the UI.
+ * The keycap palette, shared by the 3D keys and the HTML keyboard for browsers without WebGL.
  * `ink` is the legend colour and must hold at least 4.5:1 against `color`
  * for text-bearing keys.
  */
@@ -54,8 +54,6 @@ export const KEY_COLORS = {
   projects: { color: '#a87600', ink: '#ffffff' },
   about: { color: '#8b7cf6', ink: '#ffffff' },
   hire: { color: '#f2701b', ink: '#ffffff' },
-  /** Neutral utility keys: mute, back. */
-  chrome: { color: '#1c1c20', ink: '#ececec' },
 } as const
 
 const LETTER = KEY_COLORS.letter

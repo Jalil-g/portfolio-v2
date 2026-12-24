@@ -22,6 +22,17 @@
   --dots: rgba(255, 255, 255, 0.045);
   --halo: rgba(242, 112, 27, 0.09);
   --drop: rgba(0, 0, 0, 0.45);
+  /* Buttons, and the colour of the icon on some of them. */
+  --btn: #1e1e21;
+  --btn-up: #28282c;
+  --btn-ink: #ececee;
+  --btn-edge: rgba(255, 255, 255, 0.07);
+  --btn-lip: rgba(255, 255, 255, 0.11);
+  --btn-under: #000;
+  --btn-drop: rgba(0, 0, 0, 0.5);
+  --tint-hire: #f2701b;
+  --tint-linkedin: #4c97e8;
+  --tint-resume: #4fa48c;
   --r-sm: 9px;
   --r-md: 12px;
   --r-lg: 20px;
@@ -56,6 +67,16 @@
   --dots: rgba(20, 22, 30, 0.1);
   --halo: rgba(255, 255, 255, 0.85);
   --drop: rgba(28, 32, 44, 0.2);
+  --btn: #fcfcfd;
+  --btn-up: #ffffff;
+  --btn-ink: #26282e;
+  --btn-edge: rgba(20, 22, 30, 0.12);
+  --btn-lip: #ffffff;
+  --btn-under: rgba(20, 22, 30, 0.24);
+  --btn-drop: rgba(20, 22, 30, 0.1);
+  --tint-hire: #d85a0c;
+  --tint-linkedin: #0a66c2;
+  --tint-resume: #2f7a66;
   color-scheme: light;
 }
 
@@ -393,6 +414,166 @@ p {
   }
 }
 
+/* ---------- Buttons: thin, flat keys like on a laptop ---------- */
+
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 15px;
+  margin: 0;
+  border: 0;
+  border-radius: 8px;
+  background: var(--btn);
+  box-shadow:
+    inset 0 0 0 1px var(--btn-edge),
+    inset 0 1px 0 var(--btn-lip),
+    0 1.5px 0 var(--btn-under),
+    0 3px 5px var(--btn-drop);
+  color: var(--btn-ink);
+  font: 500 13.5px/1 var(--sans);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background 0.15s ease,
+    transform 0.07s ease,
+    box-shadow 0.07s ease;
+}
+
+/* A little more room for fingers than the button shows. */
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+}
+
+.btn-sm {
+  height: 36px;
+  padding: 0 13px;
+  font-size: 13px;
+}
+
+@media (hover: hover) {
+  .btn:hover {
+    background: var(--btn-up);
+  }
+}
+
+.btn:active {
+  transform: translateY(1.5px);
+  box-shadow:
+    inset 0 0 0 1px var(--btn-edge),
+    inset 0 1px 0 var(--btn-lip),
+    0 0 0 var(--btn-under),
+    0 1px 1px var(--btn-drop);
+}
+
+.btn[data-tint='hire'] > :first-child {
+  color: var(--tint-hire);
+}
+
+.btn[data-tint='linkedin'] > :first-child {
+  color: var(--tint-linkedin);
+}
+
+.btn[data-tint='resume'] > :first-child {
+  color: var(--tint-resume);
+}
+
+.touch-only {
+  display: none;
+}
+
+@media (hover: none) {
+  .hover-only {
+    display: none;
+  }
+  .touch-only {
+    display: inline;
+  }
+}
+
+.in-mark {
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+/* ---------- Sound on/off ---------- */
+
+.sound {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  /* The speaker, not the invisible box around it, lines up with the page edge and the name. */
+  margin: -6px -9px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--text-2);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.sound[aria-pressed='false'] {
+  color: var(--muted);
+}
+
+@media (hover: hover) {
+  .sound:hover {
+    background: var(--chip);
+    color: var(--text);
+  }
+}
+
+.sound svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sound-body {
+  fill: currentColor;
+  stroke-width: 1.4;
+}
+
+.sound-wave,
+.sound-cross {
+  stroke-dasharray: 1 1.2;
+  stroke-dashoffset: 0;
+  transition:
+    stroke-dashoffset 0.28s var(--ease-out),
+    opacity 0.12s ease;
+}
+
+.sound-wave + .sound-wave {
+  transition-delay: 0.07s;
+}
+
+.sound[aria-pressed='false'] .sound-wave,
+.sound[aria-pressed='true'] .sound-cross {
+  stroke-dashoffset: 1.1;
+  opacity: 0;
+}
+
+.sound[aria-pressed='false'] .sound-cross {
+  transition-delay: 0.08s;
+}
+
 /* ---------- HTML keycaps ---------- */
 
 .kc {
@@ -441,20 +622,6 @@ p {
   white-space: nowrap;
 }
 
-.kc-sm .kc-top {
-  min-width: 34px;
-  height: 34px;
-  padding: 0 11px;
-  font-size: 13px;
-}
-
-.kc-md .kc-top {
-  min-width: 42px;
-  height: 42px;
-  padding: 0 16px;
-  font-size: 14px;
-}
-
 .kc-lg .kc-top {
   min-width: 52px;
   height: 56px;
@@ -481,30 +648,6 @@ p {
 .kc-static {
   cursor: default;
   pointer-events: none;
-}
-
-.kc-label {
-  font-family: var(--mono);
-  font-weight: 500;
-  font-size: 12px;
-}
-
-.kc-touch-only {
-  display: none;
-}
-
-@media (hover: none) {
-  .kc-hover-only {
-    display: none;
-  }
-  .kc-touch-only {
-    display: inline;
-  }
-}
-
-.in-mark {
-  font-weight: 800;
-  letter-spacing: -0.04em;
 }
 
 /* ---------- Flat keyboard (no WebGL) ---------- */
