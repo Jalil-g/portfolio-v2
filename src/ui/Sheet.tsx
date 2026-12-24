@@ -10,13 +10,11 @@ type Props = {
   title: string
   /** Visible heading; defaults to `title`. */
   heading?: ReactNode
-  /** Large heading at the top of the page instead of a small one beside the back button. */
-  page?: boolean
   children: ReactNode
 }
 
 /** Full-screen panel that slides over the keyboard. Esc is handled globally. */
-export function Sheet({ id, open, title, heading, page = false, children }: Props) {
+export function Sheet({ id, open, title, heading, children }: Props) {
   const [mounted, setMounted] = useState(open)
   const [shown, setShown] = useState(false)
   const headingRef = useRef<HTMLHeadingElement>(null)
@@ -49,14 +47,8 @@ export function Sheet({ id, open, title, heading, page = false, children }: Prop
 
   if (!mounted) return null
 
-  const headingEl = (
-    <h2 id={`${id}-title`} ref={headingRef} tabIndex={-1}>
-      {heading ?? title}
-    </h2>
-  )
-
   return (
-    <div className={page ? 'sheet is-page' : 'sheet'} data-shown={shown} role="dialog" aria-modal="true" aria-labelledby={`${id}-title`}>
+    <div className={`sheet sheet-${id}`} data-shown={shown} role="dialog" aria-modal="true" aria-labelledby={`${id}-title`}>
       <div className="sheet-scroll" ref={scroller}>
         <div className="sheet-inner">
           <div className="sheet-bar">
@@ -65,9 +57,10 @@ export function Sheet({ id, open, title, heading, page = false, children }: Prop
               <span className="hover-only">esc</span>
               <span className="touch-only">back</span>
             </Button>
-            {!page && headingEl}
           </div>
-          {page && headingEl}
+          <h2 id={`${id}-title`} ref={headingRef} tabIndex={-1}>
+            {heading ?? title}
+          </h2>
           {children}
         </div>
       </div>

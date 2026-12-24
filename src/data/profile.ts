@@ -16,38 +16,24 @@ export type Project = {
   title: string
   year: string
   summary: string
-  /** Short award line shown as a gold badge above the title, e.g. a hackathon win. */
+  /** Short award line shown in gold under the title, e.g. a hackathon win. */
   award?: string
   tags: string[]
   image?: string
   /** Intrinsic pixel size of `image`, so the browser can reserve space before it loads. */
   imageSize?: { width: number; height: number }
-  /** `cover` (default) crops to fill the frame; `contain` shows the whole image on the dark backdrop. */
-  imageFit?: 'cover' | 'contain'
-  /** CSS object-position for cropped images, e.g. 'top' or 'left top'. */
+  /** What the picture shows, for screen readers. Defaults to "Screenshot of <title>". */
+  imageAlt?: string
+  /** The frame crops the image to fill it; this picks the part that stays, e.g. 'top' or 'left top'. */
   imagePosition?: string
   link?: string
   nda?: boolean
-  /** Shown first, across the full width of the grid. Use on one project. */
-  featured?: boolean
-  /** Architecture drawing shown instead of a screenshot (see src/ui/Diagrams.tsx). */
-  diagram?: 'immune' | 'context'
-  /** Accent used for the generated cover when there is no screenshot. */
-  accent?: string
+  /** Drawing shown instead of a screenshot (see src/ui/Drawings.tsx). */
+  drawing?: 'context' | 'immune' | 'match'
 }
 
+/** Newest year first. The first one is shown large. */
 export const projects: Project[] = [
-  {
-    title: 'AI Agent Context Management',
-    year: '2026',
-    summary:
-      'Research on what an AI agent should keep when its context gets compacted. A cheap LLM gate decides which user instructions must survive, cutting extraction calls by 27% at 0.976 recall. Ongoing: now testing a new architecture.',
-    tags: ['Python', 'LLMs', 'AI Agents', 'Evaluation'],
-    link: 'https://github.com/Jalil-g/dl-project',
-    diagram: 'context',
-    featured: true,
-    accent: '#8b7cf6',
-  },
   {
     title: 'History Guesser',
     year: '2026',
@@ -56,8 +42,17 @@ export const projects: Project[] = [
     tags: ['TypeScript', 'Next.js', 'React', 'Gemini', 'World Models'],
     award: 'Winner, Reactor × Google Hackathon',
     image: '/images/history_guesser.webp',
-    imageSize: { width: 1400, height: 788 },
+    imageSize: { width: 1600, height: 900 },
     link: 'https://github.com/Jalil-g/History-guessr',
+  },
+  {
+    title: 'AI Agent Context Management',
+    year: '2026',
+    summary:
+      'Research on what an AI agent should keep when its context gets compacted. A cheap LLM gate decides which user instructions must survive, cutting extraction calls by 27% at 0.976 recall. Ongoing: now testing a new architecture.',
+    tags: ['Python', 'LLMs', 'AI Agents', 'Evaluation'],
+    link: 'https://github.com/Jalil-g/dl-project',
+    drawing: 'context',
   },
   {
     title: '49 Agents IDE',
@@ -69,7 +64,6 @@ export const projects: Project[] = [
     imageSize: { width: 1400, height: 833 },
     imagePosition: 'left top',
     link: 'https://github.com/49-Agents/49-IDE',
-    accent: '#f2701b',
   },
   {
     title: 'Immune Harness',
@@ -78,8 +72,7 @@ export const projects: Project[] = [
       'A security layer for AI agents. It checks every tool call before it runs and blocks the risky ones. When a new attack is caught, it writes or rewrites a policy to cover the variant, so repeat threats are stopped 2.6× faster.',
     tags: ['Python', 'FastAPI', 'MongoDB Atlas', 'AI Agents', 'Security'],
     link: 'https://github.com/Jalil-g/Immune-Harness',
-    diagram: 'immune',
-    accent: '#2f7a66',
+    drawing: 'immune',
   },
   {
     title: 'Air-Traffic Safety Analytics',
@@ -87,9 +80,9 @@ export const projects: Project[] = [
     summary:
       'Consulting project with the International Air Transport Association (IATA): analyzing 100K+ flight trajectories to find air-traffic safety patterns under sparse TCAS event labels.',
     tags: ['Python', 'PyTorch', 'FastAPI', 'SQL', 'Data Viz'],
-    image: '/images/iata.webp',
-    imageSize: { width: 1400, height: 899 },
-    imageFit: 'contain',
+    image: '/images/flights.webp',
+    imageSize: { width: 1600, height: 1000 },
+    imageAlt: 'Illustration: two airliners on paths that cross, with other traffic around them',
     nda: true,
   },
   {
@@ -99,8 +92,8 @@ export const projects: Project[] = [
       'A full-stack app that pairs students for dinner based on shared interests. It replaced a university club’s manual Google Form matching and reached 400+ users.',
     tags: ['React', 'TypeScript', 'Tailwind', 'Node.js', 'Express', 'Prisma', 'PostgreSQL', 'Docker'],
     image: '/images/dws.webp',
-    imageSize: { width: 1400, height: 1078 },
-    imagePosition: 'top',
+    imageSize: { width: 1240, height: 1000 },
+    imagePosition: '50% 13%',
     link: 'https://github.com/Jalil-g/dinner-with-a-stranger',
   },
   {
@@ -109,8 +102,7 @@ export const projects: Project[] = [
     summary:
       'An end-to-end football analytics pipeline. It scrapes FBRef match data, engineers features and trains XGBoost and SVM models to output Win / Draw / Loss probabilities.',
     tags: ['Python', 'Pandas', 'BeautifulSoup', 'Scikit-learn', 'XGBoost', 'SVM'],
-    image: '/images/qarabag_bilbao.webp',
-    imageSize: { width: 1400, height: 788 },
+    drawing: 'match',
     link: 'https://github.com/Jalil-g/match-prediction-champions-league-qarabag-vs-bilbao',
   },
   {
@@ -120,8 +112,9 @@ export const projects: Project[] = [
       'An interactive simulation of genetic drift and natural selection across generations, with a FastAPI backend and a 3D React front end.',
     tags: ['FastAPI', 'Python', 'NumPy', 'React', 'Vite', 'Three.js', 'Spline'],
     image: '/images/evolution_simulator.webp',
-    imageSize: { width: 1400, height: 788 },
-    imagePosition: 'left top',
+    imageSize: { width: 926, height: 579 },
+    imageAlt: 'DNA Evolution Simulator: a chart of 50 gene variants drifting over 200 generations, with the favoured one rising to 100%',
+    imagePosition: 'top',
     link: 'https://github.com/Jalil-g/evolution-simulation',
   },
   {
@@ -132,6 +125,7 @@ export const projects: Project[] = [
     tags: ['Python', 'PyTorch', 'OpenCV', 'MediaPipe', 'FastAPI', 'Computer Vision'],
     image: '/images/posely.webp',
     imageSize: { width: 1400, height: 991 },
+    imageAlt: 'Three Posely camera screens: a photo, a suggested pose, and the match',
     link: 'https://github.com/Jalil-g/Posely',
   },
 ]

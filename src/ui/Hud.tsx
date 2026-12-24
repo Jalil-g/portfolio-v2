@@ -24,7 +24,7 @@ export function Header() {
 
 const TYPED_FOR = 2600
 
-/** The little OLED strip under the keyboard. */
+/** The little display under the keyboard. */
 export function Display({ touch }: { touch: boolean }) {
   const hovered = useStore((s) => s.hovered)
   const typed = useStore((s) => s.typed)
