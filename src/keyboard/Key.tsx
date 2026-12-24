@@ -18,6 +18,7 @@ import { trigger } from './actions'
 import { DIM, keycapGeometry, ringGeometry } from './geometry'
 import { iconGeometry } from './icons'
 import { KEY_COLORS, type IconName, type KeyDef, type Slot } from './keys'
+import { live } from './live'
 
 export const FONT = '/fonts/inter-latin-700-normal.woff'
 export const GLYPHS = 'JALIProjectsResumeAboutHirMein?GNRT'
@@ -89,7 +90,7 @@ export function Key({ def, slot, from, cols, rows, order, introAt, showCorners, 
     focus: 0,
     /** Theme change: has the circle passed this key yet, and the key's ride on the wave behind it. */
     passed: false,
-    /** Seconds left of the push. Not a time to stop at: the scene's clock restarts after every pause. */
+    /** Seconds left of the push. */
     push: 0,
     waveY: 0,
     waveV: 0,
@@ -135,7 +136,7 @@ export function Key({ def, slot, from, cols, rows, order, introAt, showCorners, 
 
   useFrame((state, dt) => {
     const a = anim.current
-    const t = state.clock.elapsedTime
+    const t = live.time
     const s = store.get()
 
     // Layout change: glide to the new slot along a small hop.

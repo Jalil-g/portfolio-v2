@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef } from 'react'
-import { useFrame, useThree } from '@react-three/fiber'
+import { useFrame } from '@react-three/fiber'
 import { CanvasTexture, Color, MeshBasicMaterial, MeshStandardMaterial, type Group, type Mesh } from 'three'
 import { store, tap } from '../lib/store'
 import { DIM, frameGeometry, trayGeometry } from './geometry'
@@ -22,10 +22,9 @@ export function Keyboard({ layout: name, touch, reducedMotion }: Props) {
   const tray = useRef<Mesh>(null!)
   const built = useRef({ w: 0, d: 0 })
   const shadow = useRef<Mesh>(null!)
-  /** Time spent holding still for theme changes, so the float picks up where it stopped. */
-  const held = useRef(0)
-  const clock = useThree((s) => s.clock)
-  const introAt = useMemo(() => clock.elapsedTime + 0.15, [clock])
+  /** Seconds the float has been going. It stops for theme changes and picks up where it was. */
+  const float = useRef(0)
+  const introAt = useMemo(() => live.time + 0.15, [])
 
   const frameMat = useMemo(
     () => new MeshStandardMaterial({ color: '#50555c', metalness: 0.85, roughness: 0.3 }),
@@ -93,17 +92,14 @@ export function Keyboard({ layout: name, touch, reducedMotion }: Props) {
     // the circle is a still picture, and the two have to line up along its edge.
     const g = group.current
     if (reducedMotion) return
-    if (switching) {
-      held.current += dt
-      return
-    }
-    const t = state.clock.elapsedTime - held.current
+    if (switching) return
+    float.current += Math.min(dt, 0.1)
     const px = touch ? 0 : state.pointer.x
     const py = touch ? 0 : state.pointer.y
     const e = 1 - Math.exp(-dt * 3)
     g.rotation.y += (px * 0.08 - g.rotation.y) * e
     g.rotation.x += (-py * 0.05 - g.rotation.x) * e
-    g.position.y = Math.sin(t * 0.9) * 0.035
+    g.position.y = Math.sin(float.current * 0.9) * 0.035
   })
 
   return (

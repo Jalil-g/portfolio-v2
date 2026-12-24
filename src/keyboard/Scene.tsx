@@ -53,6 +53,9 @@ function Rig({ layout }: { layout: LayoutName }) {
   const angle = useRef({ ...VIEW[layout] })
 
   useFrame((state, dt) => {
+    // After a while in another tab or app, carry on from where it was instead of jumping ahead.
+    live.time += Math.min(dt, 0.1)
+
     const cam = state.camera as OrthographicCamera
     const { width, height } = state.size
     const a = angle.current
