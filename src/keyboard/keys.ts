@@ -4,7 +4,7 @@ export type KeyId =
   | 'github'
   | 'linkedin'
   | 'resume'
-  | 'heart'
+  | 'theme'
   | 'j'
   | 'a'
   | 'l1'
@@ -14,13 +14,13 @@ export type KeyId =
   | 'about'
   | 'hire'
 
-export type IconName = 'github' | 'heart' | 'enter' | 'arrow'
+export type IconName = 'github' | 'sun' | 'moon' | 'enter' | 'arrow'
 
 export type KeyAction =
   | { type: 'route'; to: '/projects' | '/about' }
   | { type: 'link'; href: string }
   | { type: 'mail'; href: string }
-  | { type: 'heart' }
+  | { type: 'theme' }
   | { type: 'letter'; char: string }
 
 export type KeyDef = {
@@ -47,7 +47,9 @@ export const KEY_COLORS = {
   github: { color: '#232327', ink: '#ffffff' },
   linkedin: { color: '#0a66c2', ink: '#ffffff' },
   resume: { color: '#2f7a66', ink: '#ffffff' },
-  heart: { color: '#240404', ink: '#ffffff' },
+  /** Theme switch: sunny yellow in the dark theme, night blue in the light one. */
+  theme: { color: '#f4bf2a', ink: '#3b2600' },
+  themeNight: { color: '#262e57', ink: '#ffffff' },
   letter: { color: '#f4f2ee', ink: '#7c6cf0' },
   projects: { color: '#a87600', ink: '#ffffff' },
   about: { color: '#8b7cf6', ink: '#ffffff' },
@@ -88,13 +90,13 @@ export const KEYS: KeyDef[] = [
     hint: 'Resume ↗ open the PDF',
   },
   {
-    id: 'heart',
-    icon: 'heart',
-    corner: 'H',
-    ...KEY_COLORS.heart,
-    action: { type: 'heart' },
-    hotkeys: ['h'],
-    hint: 'Send some love',
+    id: 'theme',
+    icon: 'sun',
+    corner: 'T',
+    ...KEY_COLORS.theme,
+    action: { type: 'theme' },
+    hotkeys: ['t'],
+    hint: 'Turn the lights on',
   },
   { id: 'j', label: 'J', ...LETTER, action: { type: 'letter', char: 'j' }, hotkeys: ['j'], hint: 'J' },
   { id: 'a', label: 'A', ...LETTER, action: { type: 'letter', char: 'a' }, hotkeys: ['a'], hint: 'A' },
@@ -130,6 +132,11 @@ export const KEYS: KeyDef[] = [
   },
 ]
 
+/** What a key does right now. Only the light switch depends on the current theme. */
+export function hintFor(k: KeyDef, theme: 'dark' | 'light') {
+  return k.id === 'theme' && theme === 'light' ? 'Turn the lights off' : k.hint
+}
+
 export const KEY_BY_ID = Object.fromEntries(KEYS.map((k) => [k.id, k])) as Record<KeyId, KeyDef>
 
 export type Slot = { x: number; y: number; w: number; h: number }
@@ -140,7 +147,7 @@ const s = (x: number, y: number, w = 1, h = 1): Slot => ({ x, y, w, h })
 
 export const LAYOUTS: Record<LayoutName, Layout> = {
   // Desktop / landscape: 5 × 3
-  //  [gh ][in ][ Resume ][ ♥ ]
+  //  [gh ][in ][ Resume ][ ☀ ]
   //  [ J ][ A ][ L ][ I ][ L ]
   //  [ Projects ][Abt][ Hire ↵ ]
   wide: {
@@ -150,7 +157,7 @@ export const LAYOUTS: Record<LayoutName, Layout> = {
       github: s(0, 0),
       linkedin: s(1, 0),
       resume: s(2, 0, 2),
-      heart: s(4, 0),
+      theme: s(4, 0),
       j: s(0, 1),
       a: s(1, 1),
       l1: s(2, 1),
@@ -163,7 +170,7 @@ export const LAYOUTS: Record<LayoutName, Layout> = {
   },
   // Phones / portrait: 3 × 5
   //  [ J ][ A ][ L ]
-  //  [ I ][ L ][ ♥ ]
+  //  [ I ][ L ][ ☀ ]
   //  [ Projects ][Abt]
   //  [gh ][ Resume ]
   //  [in ][ Hire ↵ ]
@@ -176,7 +183,7 @@ export const LAYOUTS: Record<LayoutName, Layout> = {
       l1: s(2, 0),
       i: s(0, 1),
       l2: s(1, 1),
-      heart: s(2, 1),
+      theme: s(2, 1),
       projects: s(0, 2, 2),
       about: s(2, 2),
       github: s(0, 3),

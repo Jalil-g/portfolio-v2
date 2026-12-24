@@ -1,13 +1,17 @@
 import { useEffect, useMemo, useRef } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
-import { MeshStandardMaterial, type Group, type Mesh } from 'three'
+import { CanvasTexture, Color, MeshBasicMaterial, MeshStandardMaterial, type Group, type Mesh } from 'three'
 import { store, tap } from '../lib/store'
-import { frameGeometry, trayGeometry } from './geometry'
+import { DIM, frameGeometry, trayGeometry } from './geometry'
 import { Key } from './Key'
 import { KEYS, LAYOUTS, type KeyId, type LayoutName } from './keys'
 import { live } from './live'
 
 const INTRO_TYPING: KeyId[] = ['j', 'a', 'l1', 'i', 'l2']
+
+/** Case and key-well colours per theme: graphite in the dark, brushed aluminium in the light. */
+const CASE = { dark: new Color('#50555c'), light: new Color('#c4c9d0') }
+const TRAY = { dark: new Color('#070708'), light: new Color('#24262b') }
 
 type Props = { layout: LayoutName; touch: boolean; reducedMotion: boolean }
 
@@ -17,6 +21,9 @@ export function Keyboard({ layout: name, touch, reducedMotion }: Props) {
   const frame = useRef<Mesh>(null!)
   const tray = useRef<Mesh>(null!)
   const built = useRef({ w: 0, d: 0 })
+  const shadow = useRef<Mesh>(null!)
+  /** Time spent holding still for theme changes, so the float picks up where it stopped. */
+  const held = useRef(0)
   const clock = useThree((s) => s.clock)
   const introAt = useMemo(() => clock.elapsedTime + 0.15, [clock])
 
@@ -25,6 +32,10 @@ export function Keyboard({ layout: name, touch, reducedMotion }: Props) {
     [],
   )
   const trayMat = useMemo(() => new MeshStandardMaterial({ color: '#070708', roughness: 0.9 }), [])
+  const shadowMat = useMemo(
+    () => new MeshBasicMaterial({ map: shadowTexture(), transparent: true, opacity: 0, depthWrite: false, toneMapped: false }),
+    [],
+  )
   // Drop keys in reading order: back row first, left to right.
   const order = useMemo(() => {
     const slots = LAYOUTS[name].slots
@@ -68,10 +79,25 @@ export function Keyboard({ layout: name, touch, reducedMotion }: Props) {
       b.d = live.d
     }
 
-    // Gentle float, and lean toward the cursor on desktop.
+    const { theme, switching } = store.get()
+    frameMat.color.copy(CASE[theme])
+    // Less mirror-like in the light, so the sides do not turn black.
+    frameMat.metalness = theme === 'light' ? 0.35 : 0.85
+    trayMat.color.copy(TRAY[theme])
+    // On a dark page a shadow cannot be seen. Drawn all the same, so it is ready when it is needed.
+    shadowMat.opacity = theme === 'light' ? 0.5 : 0
+    const pad = (DIM.trayInset + DIM.rim) * 2
+    shadow.current.scale.set((live.w + pad) / SHADOW_BOX, (live.d + pad) / SHADOW_BOX, 1)
+
+    // Gentle float, and lean toward the cursor on desktop. Both stop while the theme changes: outside
+    // the circle is a still picture, and the two have to line up along its edge.
     const g = group.current
     if (reducedMotion) return
-    const t = state.clock.elapsedTime
+    if (switching) {
+      held.current += dt
+      return
+    }
+    const t = state.clock.elapsedTime - held.current
     const px = touch ? 0 : state.pointer.x
     const py = touch ? 0 : state.pointer.y
     const e = 1 - Math.exp(-dt * 3)
@@ -81,22 +107,46 @@ export function Keyboard({ layout: name, touch, reducedMotion }: Props) {
   })
 
   return (
-    <group ref={group}>
-      <mesh ref={frame} material={frameMat} castShadow receiveShadow />
-      <mesh ref={tray} material={trayMat} receiveShadow />
-      {KEYS.map((def) => (
-        <Key
-          key={def.id}
-          def={def}
-          slot={layout.slots[def.id]}
-          cols={layout.cols}
-          rows={layout.rows}
-          order={order[def.id]}
-          introAt={introAt}
-          showCorners={!touch}
-          reducedMotion={reducedMotion}
-        />
-      ))}
-    </group>
+    <>
+      <mesh ref={shadow} material={shadowMat} position={[0.3, -0.62, 0.3]} rotation-x={-Math.PI / 2} raycast={() => null}>
+        <planeGeometry />
+      </mesh>
+      <group ref={group}>
+        <mesh ref={frame} material={frameMat} castShadow receiveShadow />
+        <mesh ref={tray} material={trayMat} receiveShadow />
+        {KEYS.map((def) => (
+          <Key
+            key={def.id}
+            def={def}
+            slot={layout.slots[def.id]}
+            from={layout.slots.theme}
+            cols={layout.cols}
+            rows={layout.rows}
+            order={order[def.id]}
+            introAt={introAt}
+            showCorners={!touch}
+            reducedMotion={reducedMotion}
+          />
+        ))}
+      </group>
+    </>
   )
+}
+
+/** Share of the shadow texture's width the solid part covers; the rest is blur. */
+const SHADOW_BOX = 0.62
+
+/** A soft dark rectangle, drawn once and stretched to the size of the case. */
+function shadowTexture() {
+  const size = 256
+  const box = size * SHADOW_BOX
+  const c = document.createElement('canvas')
+  c.width = c.height = size
+  const g = c.getContext('2d')!
+  // Draw the box off-canvas and keep only its blurred shadow.
+  g.shadowColor = 'rgba(28,32,44,1)'
+  g.shadowBlur = size * 0.16
+  g.shadowOffsetX = size * 2
+  g.fillRect((size - box) / 2 - size * 2, (size - box) / 2, box, box)
+  return new CanvasTexture(c)
 }

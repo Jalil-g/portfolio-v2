@@ -1,6 +1,7 @@
 import { profile } from '../data/profile'
 import { navigate } from '../lib/router'
 import { store, toast } from '../lib/store'
+import { toggleTheme } from '../lib/theme'
 import { KEY_BY_ID, type KeyId } from './keys'
 
 const NAME = 'jalil'
@@ -36,9 +37,8 @@ export function trigger(id: KeyId) {
     case 'letter':
       typeLetter(action.char)
       break
-    case 'heart':
-      store.set((s) => ({ hearts: s.hearts + 1 }))
-      toast('Thanks for stopping by ♥')
+    case 'theme':
+      toggleTheme()
       break
     case 'link':
       window.open(action.href, '_blank', 'noopener,noreferrer')

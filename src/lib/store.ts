@@ -1,6 +1,8 @@
 import { useSyncExternalStore } from 'react'
 import type { KeyId } from '../keyboard/keys'
 
+export type Theme = 'dark' | 'light'
+
 export type AppState = {
   /** Key under the pointer (or focused via Tab). */
   hovered: KeyId | null
@@ -17,6 +19,14 @@ export type AppState = {
   /** The 3D scene has loaded its font and dropped the keys in. */
   ready: boolean
   muted: boolean
+  theme: Theme
+  /** A change of theme is under way. */
+  switching: boolean
+}
+
+function readTheme(): Theme {
+  // index.html sets this before the first paint, from the visitor's last choice.
+  return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'
 }
 
 function readMuted() {
@@ -37,6 +47,8 @@ let state: AppState = {
   hearts: 0,
   ready: false,
   muted: readMuted(),
+  theme: readTheme(),
+  switching: false,
 }
 
 const listeners = new Set<() => void>()

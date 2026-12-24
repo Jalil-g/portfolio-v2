@@ -11,6 +11,17 @@
   --orange: #f2701b;
   --orange-soft: #ff9a55;
   --lav: #8b7cf6;
+  --focus: var(--orange);
+  --award: #ffd98a;
+  /* Surfaces that sit on top of --bg. */
+  --veil: #060607;
+  --veil-opacity: 86%;
+  --media: #0a0a0b;
+  --chip: rgba(255, 255, 255, 0.04);
+  --scroll: rgba(255, 255, 255, 0.18);
+  --dots: rgba(255, 255, 255, 0.045);
+  --halo: rgba(242, 112, 27, 0.09);
+  --drop: rgba(0, 0, 0, 0.45);
   --r-sm: 9px;
   --r-md: 12px;
   --r-lg: 20px;
@@ -21,6 +32,31 @@
   --safe-b: env(safe-area-inset-bottom, 0px);
   --gutter: 20px;
   color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  --bg: #eceef1;
+  --panel: #ffffff;
+  --line: rgba(20, 22, 30, 0.1);
+  --line-2: rgba(20, 22, 30, 0.2);
+  /* Text tiers. Contrast on --bg / --panel: 15.6 / 18.1, 9.6 / 11.2, 5.9 / 6.9, 4.8 / 5.6. */
+  --text: #15161a;
+  --text-2: #393b42;
+  --muted: #575a63;
+  --dim: #656872;
+  --orange-soft: #a4440c;
+  --focus: #c9520b;
+  --award: #7a5200;
+  --veil: #eceef1;
+  /* Dark things behind a light panel show through more, so it is nearly solid. */
+  --veil-opacity: 97%;
+  --media: #dfe2e6;
+  --chip: rgba(20, 22, 30, 0.04);
+  --scroll: rgba(20, 22, 30, 0.25);
+  --dots: rgba(20, 22, 30, 0.1);
+  --halo: rgba(255, 255, 255, 0.85);
+  --drop: rgba(28, 32, 44, 0.2);
+  color-scheme: light;
 }
 
 @media (min-width: 700px) {
@@ -76,7 +112,7 @@ p {
 }
 
 :focus-visible {
-  outline: 2px solid var(--orange);
+  outline: 2px solid var(--focus);
   outline-offset: 3px;
 }
 
@@ -92,6 +128,23 @@ p {
   border: 0;
 }
 
+/* ---------- Theme change ---------- */
+
+/* The new theme opens as a circle from its key; lib/theme.ts moves it. Only the app is captured, not
+   the whole document, so a phone's address bar cannot push the circle off the key. */
+:root[data-switching] {
+  view-transition-name: none;
+}
+
+:root[data-switching] #root {
+  view-transition-name: page;
+}
+
+::view-transition-old(page),
+::view-transition-new(page) {
+  animation: none;
+}
+
 /* ---------- Stage ---------- */
 
 .stage {
@@ -100,8 +153,8 @@ p {
   overflow: hidden;
   touch-action: manipulation;
   background:
-    radial-gradient(55% 45% at 50% 52%, rgba(242, 112, 27, 0.09), transparent 70%),
-    radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1.2px) 0 0 / 22px 22px,
+    radial-gradient(55% 45% at 50% 52%, var(--halo), transparent 70%),
+    radial-gradient(var(--dots) 1px, transparent 1.2px) 0 0 / 22px 22px,
     var(--bg);
 }
 
@@ -206,6 +259,14 @@ p {
   }
 }
 
+/* The display and the toast are dark in both themes, like a real screen. */
+.oled,
+.toast {
+  --text: #f2f0ea;
+  --muted: #a3a19b;
+  --line-2: rgba(255, 255, 255, 0.15);
+}
+
 .oled {
   display: flex;
   align-items: center;
@@ -218,7 +279,7 @@ p {
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.05),
     inset 0 0 24px rgba(0, 0, 0, 0.9),
-    0 12px 30px rgba(0, 0, 0, 0.55);
+    0 12px 30px var(--drop);
   font-family: var(--mono);
   font-size: 13px;
   letter-spacing: 0.01em;
@@ -282,12 +343,13 @@ p {
   padding: 10px 16px;
   border-radius: 999px;
   background: rgba(24, 24, 27, 0.92);
+  color: var(--text);
   border: 1px solid var(--line-2);
   backdrop-filter: blur(10px);
   font-size: 14px;
   font-weight: 500;
   white-space: nowrap;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 10px 30px var(--drop);
   animation: toast-in 0.35s var(--ease-out);
 }
 
@@ -350,7 +412,7 @@ p {
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.1),
     0 1px 1px rgba(0, 0, 0, 0.6),
-    0 8px 18px rgba(0, 0, 0, 0.45);
+    0 8px 18px var(--drop);
   color: var(--kc-ink);
   font: inherit;
   text-decoration: none;
@@ -413,7 +475,7 @@ p {
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.1),
     0 1px 1px rgba(0, 0, 0, 0.6),
-    0 3px 8px rgba(0, 0, 0, 0.45);
+    0 3px 8px var(--drop);
 }
 
 .kc-static {
@@ -462,7 +524,7 @@ p {
   background: linear-gradient(180deg, #5a6068, #3a3e44);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.2),
-    0 30px 60px rgba(0, 0, 0, 0.6);
+    0 30px 60px var(--drop);
 }
 
 .flat-kb .kc .kc-top {
@@ -481,7 +543,7 @@ p {
   position: fixed;
   inset: 0;
   z-index: 20;
-  background: rgba(6, 6, 7, 0.86);
+  background: color-mix(in srgb, var(--veil) var(--veil-opacity), transparent);
   backdrop-filter: blur(22px) saturate(130%);
   -webkit-backdrop-filter: blur(22px) saturate(130%);
   opacity: 0;
@@ -498,7 +560,7 @@ p {
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+  scrollbar-color: var(--scroll) transparent;
 }
 
 .sheet-scroll::-webkit-scrollbar {
@@ -512,11 +574,11 @@ p {
 .sheet-scroll::-webkit-scrollbar-thumb {
   border: 3px solid transparent;
   border-radius: var(--r-sm);
-  background: rgba(255, 255, 255, 0.18) padding-box;
+  background: var(--scroll) padding-box;
 }
 
 .sheet-scroll::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(255, 255, 255, 0.3);
+  background-color: var(--dim);
 }
 
 .sheet-inner {
@@ -540,7 +602,7 @@ p {
   gap: 16px;
   margin: 0 calc(-1 * var(--gutter));
   padding: calc(var(--safe-t) + 18px) var(--gutter) 18px;
-  background: linear-gradient(rgba(6, 6, 7, 0.96) 65%, rgba(6, 6, 7, 0));
+  background: linear-gradient(color-mix(in srgb, var(--veil) 96%, transparent) 65%, transparent);
 }
 
 .sheet-bar h2 {
@@ -582,7 +644,7 @@ p {
   border-radius: 999px;
   font-size: 12px;
   color: var(--text-2);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--chip);
   border: 1px solid var(--line);
 }
 
@@ -660,7 +722,7 @@ p {
 
 .project-media {
   aspect-ratio: 16 / 10;
-  background: #0a0a0b;
+  background: var(--media);
   border-bottom: 1px solid var(--line);
   overflow: hidden;
   container-type: inline-size;
@@ -730,7 +792,7 @@ p {
   margin: 0;
   padding: 4px 12px;
   border-radius: var(--r-sm);
-  color: #ffd98a;
+  color: var(--award);
   background: rgba(242, 183, 5, 0.12);
   border: 1px solid rgba(242, 183, 5, 0.35);
   font-size: 13px;

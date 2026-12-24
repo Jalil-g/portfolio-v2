@@ -1,9 +1,9 @@
 import { lazy, Suspense, useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import { profile } from './data/profile'
 import { trigger } from './keyboard/actions'
-import { KEYS, keyForHotkey, LAYOUTS, pickLayout, type KeyId } from './keyboard/keys'
+import { hintFor, KEYS, keyForHotkey, LAYOUTS, pickLayout, type KeyId } from './keyboard/keys'
 import { goHome, navigate, usePath, type Path } from './lib/router'
-import { setPressed, store } from './lib/store'
+import { setPressed, store, useStore } from './lib/store'
 import { keySound } from './lib/sound'
 import { About } from './ui/About'
 import { FlatKeyboard } from './ui/FlatKeyboard'
@@ -81,6 +81,7 @@ export default function App() {
  * its keycap, so sighted keyboard users can see where they are.
  */
 function KeyNav() {
+  const theme = useStore((s) => s.theme)
   const onFocus = (id: KeyId) => () => store.set({ hovered: id, focused: true })
   // Only clear what this link set, so a mouse hover elsewhere survives the blur.
   const onBlur = (id: KeyId) => () =>
@@ -133,7 +134,7 @@ function KeyNav() {
           return (
             <li key={k.id}>
               <button type="button" {...common} onClick={() => trigger(k.id)}>
-                {k.hint}
+                {hintFor(k, theme)}
               </button>
             </li>
           )

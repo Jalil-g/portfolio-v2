@@ -1,6 +1,6 @@
 import { useEffect, useState, type CSSProperties } from 'react'
 import { profile } from '../data/profile'
-import { KEY_BY_ID, KEY_COLORS } from '../keyboard/keys'
+import { hintFor, KEY_BY_ID, KEY_COLORS } from '../keyboard/keys'
 import { setMuted, useStore } from '../lib/store'
 import { Icon } from './Icon'
 import { Keycap } from './Keycap'
@@ -42,6 +42,7 @@ export function Display({ touch }: { touch: boolean }) {
   const typed = useStore((s) => s.typed)
   const typedAt = useStore((s) => s.typedAt)
   const ready = useStore((s) => s.ready)
+  const theme = useStore((s) => s.theme)
   const [, rerender] = useState(0)
 
   const typing = typed.length > 0 && performance.now() - typedAt < TYPED_FOR
@@ -59,7 +60,7 @@ export function Display({ touch }: { touch: boolean }) {
     text = typed
     mode = 'typing'
   } else if (hovered && KEY_BY_ID[hovered].action.type !== 'letter') {
-    text = KEY_BY_ID[hovered].hint
+    text = hintFor(KEY_BY_ID[hovered], theme)
     mode = 'hint'
   } else if (hovered) {
     text = 'type my name: J A L I L'

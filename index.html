@@ -9,7 +9,16 @@
       content="Jalil Jabbarli, software and AI engineer, MEng Computer Science at Cornell Tech. A 3D keyboard portfolio: projects, experience, résumé and contact."
     />
     <meta name="theme-color" content="#050505" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="color-scheme" content="dark light" />
+    <script>
+      // Apply the visitor's last theme before anything is drawn, so the page never flashes.
+      try {
+        if (localStorage.getItem('theme') === 'light') {
+          document.documentElement.dataset.theme = 'light'
+          document.querySelector('meta[name="theme-color"]').content = '#eceef1'
+        }
+      } catch {}
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="canonical" href="https://jaliljabbarli.vercel.app/" />

@@ -17,7 +17,7 @@ My portfolio is a 3D mechanical keyboard. Every link is a key you can press.
 | **GitHub** | github.com/Jalil-g | `G` |
 | **in** | LinkedIn | `N` |
 | **Hire Me ↵** | Opens an email to me | `Enter` |
-| **♥** | Hearts | `H` |
+| **☀ / ☾** | Switches between the dark and light theme | `T` |
 
 `Esc` closes a panel.
 
@@ -68,5 +68,6 @@ src/
   lib/
     sound.ts             synthesized mechanical switch sounds
     store.ts, router.ts  tiny state store and history router
+    theme.ts             dark/light switch, and the circle the new theme opens in
   ui/                    header, display, panels, HTML keycaps, fallback keyboard
 ```
